@@ -1,4 +1,3 @@
-
 -- The only thing we're doing is auto-join, so don't even bother if it's not enabled
 if not script.active_mods["FluidMustFlow"] or not settings.startup["fmf-enable-duct-auto-join"].value then
   --- @param event EventData.on_built_entity|EventData.on_robot_built_entity|EventData.on_space_platform_built_entity|EventData.script_raised_built|EventData.script_raised_revive|EventData.on_cancelled_deconstruction
@@ -17,7 +16,7 @@ function get_midpoint(pos_1, pos_2)
 end
 
 --- @param event EventData.on_built_entity|EventData.on_robot_built_entity|EventData.on_space_platform_built_entity|EventData.script_raised_built|EventData.script_raised_revive|EventData.on_cancelled_deconstruction
-return function (event)
+return function(event)
   local entity = event.entity
   if not entity or not entity.valid then
     return
@@ -33,10 +32,10 @@ return function (event)
       local position = get_midpoint(entity.position, neighbour.position)
       local surface = entity.surface
 
-      entity.destroy({ raise_destroy = true })
-      neighbour.destroy({ raise_destroy = true })
+      entity.destroy { raise_destroy = true }
+      neighbour.destroy { raise_destroy = true }
 
-      surface.create_entity({
+      surface.create_entity {
         name = name,
         position = position,
         direction = direction,
@@ -44,7 +43,7 @@ return function (event)
         player = last_user,
         raise_built = true,
         create_build_effect_smoke = false,
-      })
+      }
 
       -- Only do one join per build
       break

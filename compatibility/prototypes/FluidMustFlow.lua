@@ -4,27 +4,27 @@ local underground = data.raw["pipe-to-ground"]["duct-underground"]
 local mask, layer, connection_category = tomwub.adjust_ptg(underground, "duct")
 underground.heating_energy = data.raw["storage-tank"]["duct-small"].heating_energy
 
-for i, t in pairs{
+for i, t in pairs {
   "duct-curve",
   "duct-t-junction",
   "duct-cross",
   "duct",
   "duct-small",
-  "duct-long"
+  "duct-long",
 } do
   local tank = data.raw["storage-tank"][t]
   if tank and not tank.ignore_by_tomwub then
     local u_tank = tomwub.make_tomwub_variant(tank --[[@as data.PipePrototype]], mask, layer, connection_category) --[[@as data.StorageTankPrototype]]
-    u_tank.placeable_by = { {item = "tomwub-pipe", count = 1}, {item = "pipe", count = 1}, {item = "tomwub-" .. t, count = 1}, {item = t, count = 1} }
+    u_tank.placeable_by = { { item = "tomwub-pipe", count = 1 }, { item = "pipe", count = 1 }, { item = "tomwub-" .. t, count = 1 }, { item = t, count = 1 } }
     u_tank.pictures = nil
     u_tank.fluid_box.pipe_covers = nil
     if settings.startup["fmf-enable-duct-auto-join"].value and i > 3 then
       u_tank.placeable_by = {
-        {item = "tomwub-duct-small", count = t == "duct" and 2 or t == "duct-small" and 1 or 4},
-        {item = "duct-small", count = t == "duct" and 2 or t == "duct-small" and 1 or 4}
+        { item = "tomwub-duct-small", count = t == "duct" and 2 or t == "duct-small" and 1 or 4 },
+        { item = "duct-small",        count = t == "duct" and 2 or t == "duct-small" and 1 or 4 },
       }
     end
-    local bitmasks = {north = 0 --[[@as number]], east = 0 --[[@as number]], south = 0 --[[@as number]], west = 0 --[[@as number]]}
+    local bitmasks = { north = 0 --[[@as number]], east = 0 --[[@as number]], south = 0 --[[@as number]], west = 0 --[[@as number]] }
     for _, pipe_connection in pairs(tank.fluid_box.pipe_connections) do
       bitmasks.north = bitmasks.north + 2 ^ ((pipe_connection.direction / 4) % 4)
       bitmasks.east = bitmasks.east + 2 ^ ((pipe_connection.direction / 4 + 1) % 4)
@@ -32,15 +32,15 @@ for i, t in pairs{
       bitmasks.west = bitmasks.west + 2 ^ ((pipe_connection.direction / 4 + 3) % 4)
     end
     for direction, bitmask in pairs(bitmasks) do
-      data:extend{{
+      data:extend { {
         type = "sprite",
         name = ("tomwub-%s-indicator-%02d"):format(t, bitmask),
         filename = tank.pictures.picture[direction].layers[1].filename,
         height = tank.pictures.picture[direction].layers[1].height,
         width = tank.pictures.picture[direction].layers[1].width,
         scale = 0.5,
-        shift = util.by_pixel(0, tomwub.downshift)
-      }}
+        shift = util.by_pixel(0, tomwub.downshift),
+      } }
     end
   end
 end

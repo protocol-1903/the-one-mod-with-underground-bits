@@ -1,8 +1,8 @@
 require "__perel__.util.scripts.fluids"
 require "__core__.lualib.util"
-local event_filter = {{filter = "type", type = "pipe"}, {filter = "type", type = "storage-tank"}, {filter = "ghost_type", type = "pipe"}, {filter = "ghost_type", type = "storage-tank"}}
+local event_filter = { { filter = "type", type = "pipe" }, { filter = "type", type = "storage-tank" }, { filter = "ghost_type", type = "pipe" }, { filter = "ghost_type", type = "storage-tank" } }
 
-local join_ducts = require("compatibility.scripts.FluidMustFlow")
+local join_ducts = require "compatibility.scripts.FluidMustFlow"
 
 ---@class (exact) TheOneModWithUndergroundBitsStorage
 ---@field tomwub {[int]: {item: string?, quality: string?, count: int?}}
@@ -23,7 +23,7 @@ storage = {} --[[@as TheOneModWithUndergroundBitsStorage]]
 ---@field mask int
 ---@field render LuaRenderObject
 
-script.on_init(function ()
+script.on_init(function()
   storage.tomwub = {}
   storage.weaving = settings.startup["npt-tomwub-weaving"].value --[[@as boolean]]
   storage.trackers = {}
@@ -34,7 +34,7 @@ script.on_init(function ()
   storage.batch_size = nil
 end)
 
-script.on_configuration_changed(function (event)
+script.on_configuration_changed(function(event)
   storage.tomwub = storage.tomwub or {}
   storage.trackers = storage.trackers or {}
   storage.tracker_count = storage.tracker_count or 0
@@ -43,22 +43,22 @@ script.on_configuration_changed(function (event)
   storage.scan_count = storage.scan_count or 0
   storage.batch_size = storage.batch_size or nil
   if script.active_mods["no-pipe-touching"] and (not (event.mod_changes["no-pipe-touching"] or {}).old_version and storage.weaving ~= settings.startup["npt-tomwub-weaving"].value and not settings.startup["npt-tomwub-weaving"].value or
-    storage.weaving ~= settings.startup["npt-tomwub-weaving"].value and not settings.startup["npt-tomwub-weaving"].value and event.mod_startup_settings_changed) then
-    game.print("Underground pipe layers can no longer be stacked by default. If you wish to enable this feature, please enable the mod setting: Enable underground pipe weaving")
+      storage.weaving ~= settings.startup["npt-tomwub-weaving"].value and not settings.startup["npt-tomwub-weaving"].value and event.mod_startup_settings_changed) then
+    game.print "Underground pipe layers can no longer be stacked by default. If you wish to enable this feature, please enable the mod setting: Enable underground pipe weaving"
   end
   storage.weaving = settings.startup["npt-tomwub-weaving"].value --[[@as boolean]]
 end)
 
-local ticks_per_scan = settings.global["tomwub-ticks-per-scan"] -- ticks between full scans for new entities
-local ticks_per_update = settings.global["tomwub-ticks-per-update"] -- ticks between tracker checks
+local ticks_per_scan = settings.global["tomwub-ticks-per-scan"]                         -- ticks between full scans for new entities
+local ticks_per_update = settings.global["tomwub-ticks-per-update"]                     -- ticks between tracker checks
 local min_registrations_per_tick = settings.global["tomwub-min-registrations-per-tick"] -- minumum number of tracker registrations per tick
-local checks_per_update = settings.global["tomwub-checks-per-update"] -- checks before a tracker's tint and mask are updated
+local checks_per_update = settings.global["tomwub-checks-per-update"]                   -- checks before a tracker's tint and mask are updated
 
 local function get_tint(entity)
   return util.multiply_color(
     entity.type == "entity-ghost" and prototypes.utility_constants.ghost_shaderless_tint.ghost_tint or
     settings.global["tomwub-tint-pipes-by-fluid"].value and entity.get_fluid(1) and prototypes.fluid[entity.get_fluid(1).name].base_color or
-    {1, 1, 1, 1},
+    { 1, 1, 1, 1 },
     settings.global["tomwub-pipe-opacity"].value --[[@as number]]
   )
 end
@@ -69,19 +69,19 @@ if script.active_mods.FluidMustFlow and not script.active_mods["duct-duct-go"] t
     [defines.direction.north] = "tomwub-duct-small-indicator-05",
     [defines.direction.east] = "tomwub-duct-small-indicator-10",
     [defines.direction.south] = "tomwub-duct-small-indicator-05",
-    [defines.direction.west] = "tomwub-duct-small-indicator-10"
+    [defines.direction.west] = "tomwub-duct-small-indicator-10",
   }
   indicator_alts["tomwub-duct"] = {
     [defines.direction.north] = "tomwub-duct-indicator-05",
     [defines.direction.east] = "tomwub-duct-indicator-10",
     [defines.direction.south] = "tomwub-duct-indicator-05",
-    [defines.direction.west] = "tomwub-duct-indicator-10"
+    [defines.direction.west] = "tomwub-duct-indicator-10",
   }
   indicator_alts["tomwub-duct-long"] = {
     [defines.direction.north] = "tomwub-duct-long-indicator-05",
     [defines.direction.east] = "tomwub-duct-long-indicator-10",
     [defines.direction.south] = "tomwub-duct-long-indicator-05",
-    [defines.direction.west] = "tomwub-duct-long-indicator-10"
+    [defines.direction.west] = "tomwub-duct-long-indicator-10",
   }
   indicator_alts["tomwub-duct-cross"] = {
     [defines.direction.north] = "tomwub-duct-cross-indicator-15",
@@ -110,10 +110,10 @@ end
 
 local function insert_if_safe(inventory, item, quality, count)
   if prototypes.item[item].flags["only-in-cursor"] then return end
-  return inventory.insert{
+  return inventory.insert {
     name = item,
     quality = quality,
-    count = count
+    count = count,
   }
 end
 
@@ -125,7 +125,7 @@ local function update_render(tracker, update)
   if not entity or not entity.valid then return end
   local players = {}
   for index in pairs(tracker.players) do
-    players[#players+1] = index
+    players[#players + 1] = index
   end
   tracker.render.players = players
   if update then
@@ -155,14 +155,14 @@ local function update_tracker(entity)
     updates = 0,
     players = {},
     mask = mask,
-    render = rendering.draw_sprite{
+    render = rendering.draw_sprite {
       sprite = get_indicator(entity):format(mask),
       target = entity,
       surface = entity.surface_index,
       tint = get_tint(entity),
       render_layer = "elevated-higher-object",
-      visible = false
-    }
+      visible = false,
+    },
   }
   storage.trackers[entity.unit_number] = tracker
 end
@@ -188,7 +188,7 @@ local function register_for_tracker(tracker, player_index)
     tracker.render.visible = true
     local players = tracker.render.players or {}
     if not tracker.players[player_index] then
-      players[#players+1] = player_index
+      players[#players + 1] = player_index
       tracker.players[player_index] = true
     end
     tracker.render.players = players
@@ -253,17 +253,17 @@ local function scan_for_entities(player_index)
     scan_targets = all_underground_pipes
   else
     local item = player.cursor_ghost and player.cursor_ghost.name or
-    player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.prototype or nil
+      player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.prototype or nil
     if not item then return end
-  
+
     local place_result = item.place_result
     if not place_result or place_result.name:sub(1, 7) ~= "tomwub-" then return end
 
     for layer in pairs(place_result.collision_mask.layers) do
       if not underground_pipes_by_mask[place_result.name] then
         underground_pipes_by_mask[place_result.name] = {}
-        for target in pairs(prototypes.get_entity_filtered{{filter = "collision-mask", mask = layer, mask_mode = "collides"}}) do
-          underground_pipes_by_mask[place_result.name][#underground_pipes_by_mask[place_result.name]+1] = target
+        for target in pairs(prototypes.get_entity_filtered { { filter = "collision-mask", mask = layer, mask_mode = "collides" } }) do
+          underground_pipes_by_mask[place_result.name][#underground_pipes_by_mask[place_result.name] + 1] = target
         end
       end
     end
@@ -271,14 +271,14 @@ local function scan_for_entities(player_index)
     scan_targets = underground_pipes_by_mask[place_result.name]
   end
 
-  for _, type in pairs{
+  for _, type in pairs {
     "name",
-    "ghost_name"
+    "ghost_name",
   } do
-    for _, entity in pairs(player.surface.find_entities_filtered{
+    for _, entity in pairs(player.surface.find_entities_filtered {
       position = player.position,
       radius = player.mod_settings["tomwub-underground-indicators-range"].value --[[@as number]],
-      [type] = scan_targets
+      [type] = scan_targets,
     }) do
       ---@cast entity.unit_number -?
       if (entity.name == "entity-ghost" and entity.ghost_name or entity.name):sub(1, 7) == "tomwub-" then
@@ -289,7 +289,7 @@ local function scan_for_entities(player_index)
         else
           -- otherwise cache
           storage.scan_count = storage.scan_count + (storage.scanned_entities[entity.unit_number] and 0 or 1)
-          storage.scanned_entities[entity.unit_number] = storage.scanned_entities[entity.unit_number] or {entity = entity, players = {}}
+          storage.scanned_entities[entity.unit_number] = storage.scanned_entities[entity.unit_number] or { entity = entity, players = {} }
           storage.scanned_entities[entity.unit_number].players[player_index] = true
         end
       end
@@ -298,7 +298,7 @@ local function scan_for_entities(player_index)
 end
 
 ---@param event EventData.on_runtime_mod_setting_changed
-script.on_event(defines.events.on_runtime_mod_setting_changed, function (event)
+script.on_event(defines.events.on_runtime_mod_setting_changed, function(event)
   ticks_per_scan = settings.global["tomwub-ticks-per-scan"]
   ticks_per_update = settings.global["tomwub-ticks-per-update"]
   min_registrations_per_tick = settings.global["tomwub-min-registrations-per-tick"]
@@ -321,18 +321,18 @@ script.on_event(defines.events.on_runtime_mod_setting_changed, function (event)
 end)
 
 ---@param event EventData.on_player_controller_changed
-script.on_event(defines.events.on_player_controller_changed, function (event)
+script.on_event(defines.events.on_player_controller_changed, function(event)
   local player = game.get_player(event.player_index)
 
   if not storage.tomwub[player.index] then return end
 
   local item = player.cursor_ghost and player.cursor_ghost.name.name or
     player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.name or nil
-  local quality = player.cursor_ghost and player.cursor_ghost.quality.name or 
+  local quality = player.cursor_ghost and player.cursor_ghost.quality.name or
     player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.quality.name or nil
   local count = storage.tomwub[player.index].count
 
-  if not item or item:sub(1,7) ~= "tomwub-" then return end
+  if not item or item:sub(1, 7) ~= "tomwub-" then return end
 
   if player.controller_type == defines.controllers.remote and event.old_type ~= defines.controllers.editor and count > 0 then
     -- was previously holding item, just put it away so put pipes back into inventory
@@ -353,18 +353,18 @@ local function on_selected(event)
   local prototype = entity.name == "entity-ghost" and entity.ghost_prototype or entity.prototype
   local item = player.cursor_ghost and player.cursor_ghost.name.name or
     player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.name or nil
-  if (not item or item:sub(1,7) ~= "tomwub-") and prototype.name:sub(1,7) == "tomwub-" then
-    local entities = player.surface.find_entities_filtered{position = entity.position, collision_mask = prototype.collision_mask.layers, invert = true}
+  if (not item or item:sub(1, 7) ~= "tomwub-") and prototype.name:sub(1, 7) == "tomwub-" then
+    local entities = player.surface.find_entities_filtered { position = entity.position, collision_mask = prototype.collision_mask.layers, invert = true }
     for _, e in pairs(entities) do
       local name = e.name == "entity-ghost" and e.ghost_name or e.name
       local p = e.name == "entity-ghost" and e.ghost_prototype or e.prototype
-      if name:sub(1,7) ~= "tomwub-" and not p.has_flag("not-selectable-in-game") then
+      if name:sub(1, 7) ~= "tomwub-" and not p.has_flag "not-selectable-in-game" then
         player.selected = e
         return
       end
     end
     player.selected = nil
-  elseif item and item:sub(1,7) == "tomwub-" and prototype.name:sub(1,7) ~= "tomwub-" then
+  elseif item and item:sub(1, 7) == "tomwub-" and prototype.name:sub(1, 7) ~= "tomwub-" then
     player.selected = nil
   end
 end
@@ -374,7 +374,7 @@ script.on_event(defines.events.on_selected_entity_changed, on_selected)
 
 -- if ghost underground selected, check if it needs refilling
 ---@param event EventData.on_player_cursor_stack_changed
-script.on_event(defines.events.on_player_cursor_stack_changed, function (event)
+script.on_event(defines.events.on_player_cursor_stack_changed, function(event)
   local player = game.get_player(event.player_index)
 
   -- if in remote view do nothing
@@ -398,10 +398,10 @@ script.on_event(defines.events.on_player_cursor_stack_changed, function (event)
   if old_count == -1 and player.cursor_ghost then
 
     -- get count and remove from inventory
-    local removed = player.get_main_inventory().remove{
-      name = old_item:sub(8,-1),
+    local removed = player.get_main_inventory().remove {
+      name = old_item:sub(8, -1),
       count = player.cursor_ghost.name.stack_size,
-      quality = old_quality
+      quality = old_quality,
     }
 
     -- only continue if some were found
@@ -413,16 +413,16 @@ script.on_event(defines.events.on_player_cursor_stack_changed, function (event)
       player.cursor_stack.set_stack {
         name = player.cursor_ghost.name.name,
         count = removed,
-        quality = quality
+        quality = quality,
       } --[[@as ItemStackIdentification]]
 
       -- set hand location to preserve place for player to put items
       player.hand_location = {
         inventory = player.get_main_inventory().index,
-        slot = stack
+        slot = stack,
       } --[[@as ItemStackLocation]]
     end
-  elseif old_count > 0 and item ~= old_item and old_item:sub(1,7) == "tomwub-" then
+  elseif old_count > 0 and item ~= old_item and old_item:sub(1, 7) == "tomwub-" then
     -- was previously holding item, just put it away so put pipes back into inventory
     if not settings.global["tomwub-always-show-undergrounds"].value then
       deregister_trackers(player.index)
@@ -436,66 +436,66 @@ script.on_event(defines.events.on_player_cursor_stack_changed, function (event)
     -- something must be obstructing the cursor, put it back
     if inserted and inserted ~= old_count then
       -- the only reason to do it conditionally is if the player cannot insert them, then it'll play some noise and notify the player for no reason
-      if count and player.can_insert{
-        name = item,
-        count = count,
-        quality = quality
-      } --[[@as ItemStackIdentification]] then
+      if count and player.can_insert {
+          name = item,
+          count = count,
+          quality = quality,
+        } --[[@as ItemStackIdentification]] then
         player.clear_cursor()
       end
 
       -- notify the player
-      player.play_sound{path = "utility/cannot_build"}
-      player.create_local_flying_text{text = {"cant-clear-cursor", prototypes.item[old_item].localised_name}, create_at_cursor = true}
+      player.play_sound { path = "utility/cannot_build" }
+      player.create_local_flying_text { text = { "cant-clear-cursor", prototypes.item[old_item].localised_name }, create_at_cursor = true }
 
-      player.cursor_stack.set_stack{
+      player.cursor_stack.set_stack {
         name = old_item,
         count = old_count - inserted,
-        quality = old_quality
+        quality = old_quality,
       } --[[@as ItemStackIdentification]]
 
       -- set the previous item and count
       storage.tomwub[event.player_index] = {
         item = old_item,
         count = -2,
-        quality = old_quality
+        quality = old_quality,
       }
 
       return -- return early, we don't want to run other code
     end
-  elseif old_count < -3 and not player.is_cursor_empty() and item and item:sub(1,7) == "tomwub-" then
+  elseif old_count < -3 and not player.is_cursor_empty() and item and item:sub(1, 7) == "tomwub-" then
 
-    local amount_removed = player.controller_type == defines.controllers.editor and -3 - old_count or player.get_main_inventory().remove{
+    local amount_removed = player.controller_type == defines.controllers.editor and -3 - old_count or player.get_main_inventory().remove {
       name = item:sub(8, -1),
       count = -3 - old_count,
-      quality = quality
+      quality = quality,
     }
 
     -- find open slot for hand to go
     local _, stack = player.get_main_inventory().find_empty_stack()
 
     if not stack then
-      amount_removed = player.get_main_inventory().remove{
+      amount_removed = player.get_main_inventory().remove {
         name = item:sub(8, -1),
         count = player.cursor_ghost.stack_size - amount_removed,
-        quality = quality
+        quality = quality,
       } --[[@as ItemStackIdentification]]
 
       _, stack = player.get_main_inventory().find_empty_stack()
 
-      if not stack then error("stack not created") end
+      if not stack then error "stack not created" end
     end
 
     player.cursor_stack.set_stack {
       name = item,
       count = amount_removed,
-      quality = old_quality
+      quality = old_quality,
     }
 
     -- set hand location to preserve place for player to put items
     player.hand_location = {
       inventory = player.get_main_inventory().index,
-      slot = stack
+      slot = stack,
     } --[[@as ItemStackLocation]]
   end
 
@@ -503,7 +503,7 @@ script.on_event(defines.events.on_player_cursor_stack_changed, function (event)
   storage.tomwub[event.player_index] = {
     item = item,
     count = player.cursor_stack and player.cursor_stack.count or 0,
-    quality = quality
+    quality = quality,
   }
 end)
 
@@ -519,11 +519,11 @@ local function on_built(event)
     if player then
       local item = not player.is_cursor_empty() and player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.name or
         player.cursor_ghost and player.cursor_ghost.name.name or nil
-      if item and item:sub(1,7) == "tomwub-" then player_index = player.index end
+      if item and item:sub(1, 7) == "tomwub-" then player_index = player.index end
     end
   end
   local name = entity.type == "entity-ghost" and entity.ghost_name or entity.name
-  if name:sub(1,7) == "tomwub-" then
+  if name:sub(1, 7) == "tomwub-" then
     entity.teleport(entity.position)
 
     if player_index or event.tags and event.tags.tomwub_players then
@@ -536,15 +536,15 @@ local function on_built(event)
       if player_index then players[player_index] = true end
       update_tracker(entity)
       for index in pairs(players) do
-        register_for_tracker(storage.trackers[entity.unit_number --[[@as int]]], index)
+        register_for_tracker(storage.trackers[ entity.unit_number --[[@as int]] ], index)
       end
       for _, e in pairs(perel.get_fluidbox_neighoburs(entity)) do
-        update_render(storage.trackers[e.unit_number --[[@as uint]]], true)
+        update_render(storage.trackers[ e.unit_number --[[@as uint]] ], true)
       end
     end
   else
-    for _, pipe in pairs(entity.surface.find_entities_filtered{area = entity.bounding_box}) do
-      if pipe.name:sub(1,7) == "tomwub-" then
+    for _, pipe in pairs(entity.surface.find_entities_filtered { area = entity.bounding_box }) do
+      if pipe.name:sub(1, 7) == "tomwub-" then
         pipe.teleport(pipe.position)
       end
     end
@@ -554,13 +554,13 @@ local function on_built(event)
     local player = game.get_player(player_index)
 
     -- if player just placed last item, then signal to script to update hand again
-    if storage.tomwub[player.index].item and storage.tomwub[player.index].item:sub(1,7) == "tomwub-" and storage.tomwub[player.index].count == 1 then
+    if storage.tomwub[player.index].item and storage.tomwub[player.index].item:sub(1, 7) == "tomwub-" and storage.tomwub[player.index].count == 1 then
       storage.tomwub[player.index].count = -1
 
       -- set ghost cursor
       player.cursor_ghost = {
         name = storage.tomwub[player.index].item,
-        quality = entity.quality
+        quality = entity.quality,
       }
     end
   end
@@ -582,28 +582,28 @@ script.on_event("tomwub-swap-layer", function(event)
 
   local item = player.cursor_ghost and player.cursor_ghost.name.name or
     player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.name or ""
-  local quality = player.cursor_ghost and player.cursor_ghost.quality.name or 
+  local quality = player.cursor_ghost and player.cursor_ghost.quality.name or
     player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.quality.name or nil
   local count = player.cursor_stack and player.cursor_stack.valid_for_read and player.cursor_stack.count or 0
 
   -- if invalid or not pipe, return
-  if player.is_cursor_empty() or item:sub(1,7) ~= "tomwub-" and not prototypes.item["tomwub-" .. item] then return end
+  if player.is_cursor_empty() or item:sub(1, 7) ~= "tomwub-" and not prototypes.item["tomwub-" .. item] then return end
 
   -- holding underground, switch to pipe
-  if item:sub(1,7) == "tomwub-" then
+  if item:sub(1, 7) == "tomwub-" then
     player.clear_cursor()
     -- currently ghost entity, swap with ghost
     if count == 0 then
       player.cursor_ghost = {
         name = item:sub(8, -1),
-        quality = quality
+        quality = quality,
       }
     else -- non-ghost, insert from inventory
       -- put into cursor
       player.cursor_stack.set_stack {
         name = item:sub(8, -1),
         count = count,
-        quality = quality
+        quality = quality,
       } --[[@as ItemStackIdentification]]
       -- find open slot for hand to go
       local _, stack = player.get_main_inventory().find_empty_stack()
@@ -611,7 +611,7 @@ script.on_event("tomwub-swap-layer", function(event)
       if stack then
         player.hand_location = {
           inventory = player.get_main_inventory().index,
-          slot = stack
+          slot = stack,
         } --[[@as ItemStackLocation]]
       end
     end
@@ -623,13 +623,13 @@ script.on_event("tomwub-swap-layer", function(event)
     if count == 0 then
       player.cursor_ghost = {
         name = "tomwub-" .. item,
-        quality = quality
+        quality = quality,
       }
     else -- non-ghost, convert
       player.cursor_stack.set_stack {
         name = "tomwub-" .. item,
         count = count,
-        quality = quality
+        quality = quality,
       }
       -- find open slot for hand to go
       local _, stack = player.get_main_inventory().find_empty_stack()
@@ -637,7 +637,7 @@ script.on_event("tomwub-swap-layer", function(event)
       if stack then
         player.hand_location = {
           inventory = player.get_main_inventory().index,
-          slot = stack
+          slot = stack,
         } --[[@as ItemStackLocation]]
       end
     end
@@ -651,15 +651,15 @@ script.on_event("tomwub-swap-layer", function(event)
   storage.tomwub[event.player_index] = {
     item = item,
     count = -2,
-    quality = quality
+    quality = quality,
   }
 end)
 
-script.on_event(defines.events.on_player_changed_surface, function (event)
+script.on_event(defines.events.on_player_changed_surface, function(event)
   scan_for_entities(event.player_index)
 end)
 
-script.on_event(defines.events.on_tick, function (event)
+script.on_event(defines.events.on_tick, function(event)
   -- register trackers
   for player_index in pairs(game.connected_players) do
     if (event.tick + player_index) % ticks_per_scan.value == 0 then
@@ -675,7 +675,7 @@ script.on_event(defines.events.on_tick, function (event)
     if next(tuple.players) and tuple.entity.valid then
       update_tracker(tuple.entity)
       for player_index in pairs(tuple.players) do
-        register_for_tracker(storage.trackers[tuple.entity.unit_number --[[@as int]]], player_index)
+        register_for_tracker(storage.trackers[ tuple.entity.unit_number --[[@as int]] ], player_index)
       end
     end
     storage.scanned_entities[i] = nil
@@ -693,7 +693,7 @@ script.on_event(defines.events.on_tick, function (event)
   while i <= limit do
     local index, tracker = next(storage.trackers, storage.last_index)
     if tracker and (not tracker.entity.valid or not settings.global["tomwub-always-show-undergrounds"].value and (event.tick - tracker.last_tick) > 2 * ticks_per_scan.value) then
-      old_trackers[#old_trackers+1] = index
+      old_trackers[#old_trackers + 1] = index
     elseif tracker and next(tracker.players) then
       tracker.updates = (tracker.updates + 1) % checks_per_update.value --[[@as integer]]
       update_render(tracker, tracker.updates == 0)

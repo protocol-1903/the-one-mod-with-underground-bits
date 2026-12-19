@@ -1,5 +1,8 @@
 {
   "mod-setting": [
-    ["pipe-opacity", "tomwub-pipe-opacity"]
+    [
+      "pipe-opacity",
+      "tomwub-pipe-opacity"
+    ]
   ]
 }

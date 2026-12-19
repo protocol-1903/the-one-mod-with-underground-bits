@@ -1,1 +1,1 @@
-rendering.clear("the-one-mod-with-underground-bits")
+rendering.clear "the-one-mod-with-underground-bits"

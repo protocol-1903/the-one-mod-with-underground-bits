@@ -3,9 +3,9 @@ local tags = {}
 _G.underground_total_resistances = {}
 
 for prototype in pairs(data.raw["damage-type"]) do
-  underground_total_resistances[#underground_total_resistances+1] = {
+  underground_total_resistances[#underground_total_resistances + 1] = {
     type = prototype,
-    percent = 100
+    percent = 100,
   }
 end
 
@@ -14,22 +14,22 @@ end
 ---@field solved_by_tomwub boolean?
 ---@field associated_pipe string?
 
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/FluidMustFlow")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/dredgeworks")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/Factorio-Tiberium")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/laserfence")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/Unipipe-Temperature")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/underground-heat-pipe")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/Krastorio2")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/Krastorio2-spaced-out")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/linox")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/Yuoki")
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/FluidMustFlow"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/dredgeworks"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/Factorio-Tiberium"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/laserfence"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/Unipipe-Temperature"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/underground-heat-pipe"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/Krastorio2"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/Krastorio2-spaced-out"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/linox"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/Yuoki"
 
 for u, underground in pairs(data.raw["pipe-to-ground"]) do
   if not underground.ignore_by_tomwub and not underground.solved_by_tomwub and not underground.associated_pipe then
     local i, j = u:find("-to-ground", nil, true)
     if not i then
-        i, j = u:find("-underground", nil, true)
+      i, j = u:find("-underground", nil, true)
     end
     if not i or not j then error("Coult not find substring for [" .. u .. "]") end
     local p = u:sub(1, i - 1) .. (j and u:sub(j + 1) or "")
@@ -51,15 +51,15 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
       tomwub.adjust_recipes(u)
 
       -- save the tag for later use with assembling machines
-      tags[#tags+1] = connection_category
+      tags[#tags + 1] = connection_category
     else
       error("Associated pipe [" .. p .. "] not found for [" .. u .. "]")
     end
   end
 end
 
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/FlowControl")
-require("__the-one-mod-with-underground-bits__/compatibility/prototypes/duct-duct-go")
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/FlowControl"
+require "__the-one-mod-with-underground-bits__/compatibility/prototypes/duct-duct-go"
 
 -- they can only be placed inside the map
 if data.raw.tile["out-of-map"] and settings.startup["npt-tomwub-weaving"].value then
@@ -91,7 +91,7 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
         pipe_connection.max_underground_distance = nil
         -- set the filter to the psuedo underground pipe name
         pipe_connection.connection_category = connection_category
-        directions[#directions+1] = pipe_connection.direction
+        directions[#directions + 1] = pipe_connection.direction
       end
     end
 
@@ -100,7 +100,7 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
     for direction, sprite in pairs(underground.visualization or {}) do
       -- layers DNE, make into layers
       if not sprite.layers then
-        underground.visualization[direction] = {layers = {[#directions + 1] = sprite}}
+        underground.visualization[direction] = { layers = { [#directions + 1] = sprite } }
       else
         -- layers exist, shift over
         for j, layer in pairs(table.deepcopy(sprite.layers)) do
@@ -112,7 +112,7 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
     for i, direction in pairs(directions) do
       for j = 0, 3 do
         -- increment new direction from offset vector and add to layers
-        underground.visualization[tomwub.dirmap[j]].layers[i] = tomwub.ptg_visualization(true)[tomwub.dirmap[((direction / 4 + j) % 4) --[[@as int]]]]
+        underground.visualization[tomwub.dirmap[j]].layers[i] = tomwub.ptg_visualization(true)[tomwub.dirmap[ ((direction / 4 + j) % 4) --[[@as int]] ]]
       end
     end
 
@@ -125,7 +125,7 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
       transport_belt = true,
       item = true,
       car = true,
-      meltable = true
+      meltable = true,
     }
     underground.collision_mask.layers[settings.startup["npt-tomwub-weaving"].value and connection_category or "tomwub-underground"] = true
 
@@ -141,7 +141,7 @@ for u, underground in pairs(data.raw["pipe-to-ground"]) do
   underground.npt_compat = nil
 end
 
-for _, type in pairs{
+for _, type in pairs {
   "pump",
   "storage-tank",
   "assembling-machine",
@@ -161,8 +161,8 @@ for _, type in pairs{
   "reactor",
   "loader",
   "infinity-pipe",
-  "valve"
- } do
+  "valve",
+} do
   for _, prototype in pairs(data.raw[type] or {}) do
     if not prototype.ignore_by_tomwub and not prototype.solved_by_tomwub then
       local fluid_boxes = {}

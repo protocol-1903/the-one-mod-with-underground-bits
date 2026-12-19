@@ -20,7 +20,7 @@ tomwub.pipe_visualizations = {
     x = 0 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_vertical_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -28,7 +28,7 @@ tomwub.pipe_visualizations = {
     x = 5 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_vertical_window_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -36,7 +36,7 @@ tomwub.pipe_visualizations = {
     x = 5 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_horizontal_window_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -44,7 +44,7 @@ tomwub.pipe_visualizations = {
     x = 10 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_horizontal_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -52,7 +52,7 @@ tomwub.pipe_visualizations = {
     x = 10 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_up_right_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -60,7 +60,7 @@ tomwub.pipe_visualizations = {
     x = 3 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_up_left_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -68,7 +68,7 @@ tomwub.pipe_visualizations = {
     x = 9 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_down_right_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -76,7 +76,7 @@ tomwub.pipe_visualizations = {
     x = 6 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_down_left_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -84,7 +84,7 @@ tomwub.pipe_visualizations = {
     x = 12 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_up_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -92,7 +92,7 @@ tomwub.pipe_visualizations = {
     x = 11 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_down_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -100,7 +100,7 @@ tomwub.pipe_visualizations = {
     x = 14 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_right_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -108,7 +108,7 @@ tomwub.pipe_visualizations = {
     x = 7 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_left_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -116,7 +116,7 @@ tomwub.pipe_visualizations = {
     x = 13 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   cross_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -124,7 +124,7 @@ tomwub.pipe_visualizations = {
     x = 15 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_up_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -132,7 +132,7 @@ tomwub.pipe_visualizations = {
     x = 1 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_down_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -140,7 +140,7 @@ tomwub.pipe_visualizations = {
     x = 4 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_right_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -148,7 +148,7 @@ tomwub.pipe_visualizations = {
     x = 2 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_left_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-visualization.png",
@@ -156,7 +156,7 @@ tomwub.pipe_visualizations = {
     x = 8 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_vertical_single_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -164,7 +164,7 @@ tomwub.pipe_visualizations = {
     x = 0 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_vertical_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -172,7 +172,7 @@ tomwub.pipe_visualizations = {
     x = 5 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_vertical_window_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -180,7 +180,7 @@ tomwub.pipe_visualizations = {
     x = 5 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_horizontal_window_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -188,7 +188,7 @@ tomwub.pipe_visualizations = {
     x = 10 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   straight_horizontal_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -196,7 +196,7 @@ tomwub.pipe_visualizations = {
     x = 10 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_up_right_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -204,7 +204,7 @@ tomwub.pipe_visualizations = {
     x = 3 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_up_left_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -212,7 +212,7 @@ tomwub.pipe_visualizations = {
     x = 9 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_down_right_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -220,7 +220,7 @@ tomwub.pipe_visualizations = {
     x = 6 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   corner_down_left_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -228,7 +228,7 @@ tomwub.pipe_visualizations = {
     x = 12 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_up_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -236,7 +236,7 @@ tomwub.pipe_visualizations = {
     x = 11 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_down_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -244,7 +244,7 @@ tomwub.pipe_visualizations = {
     x = 14 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_right_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -252,7 +252,7 @@ tomwub.pipe_visualizations = {
     x = 7 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   t_left_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -260,7 +260,7 @@ tomwub.pipe_visualizations = {
     x = 13 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   cross_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -268,7 +268,7 @@ tomwub.pipe_visualizations = {
     x = 15 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_up_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -276,7 +276,7 @@ tomwub.pipe_visualizations = {
     x = 1 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_down_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -284,7 +284,7 @@ tomwub.pipe_visualizations = {
     x = 4 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_right_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -292,7 +292,7 @@ tomwub.pipe_visualizations = {
     x = 2 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
   ending_left_disabled_visualization = {
     filename = "__the-one-mod-with-underground-bits__/graphics/underground-disabled-visualization.png",
@@ -300,7 +300,7 @@ tomwub.pipe_visualizations = {
     x = 8 * 64,
     size = 64,
     scale = 0.5,
-    flags = {"icon"},
+    flags = { "icon" },
   },
 }
 
@@ -314,7 +314,7 @@ tomwub.ptg_visualization = function(underground)
       height = 64,
       scale = 0.5,
       shift = underground and util.by_pixel(0, tomwub.downshift) or nil,
-      flags = {"icon"}
+      flags = { "icon" },
     },
     south = {
       filename = underground and "__the-one-mod-with-underground-bits__/graphics/visualization.png" or "__base__/graphics/entity/pipe-to-ground/visualization.png",
@@ -324,7 +324,7 @@ tomwub.ptg_visualization = function(underground)
       height = 64,
       scale = 0.5,
       shift = underground and util.by_pixel(0, tomwub.downshift) or nil,
-      flags = {"icon"}
+      flags = { "icon" },
     },
     west = {
       filename = underground and "__the-one-mod-with-underground-bits__/graphics/visualization.png" or "__base__/graphics/entity/pipe-to-ground/visualization.png",
@@ -334,7 +334,7 @@ tomwub.ptg_visualization = function(underground)
       height = 64,
       scale = 0.5,
       shift = underground and util.by_pixel(0, tomwub.downshift) or nil,
-      flags = {"icon"}
+      flags = { "icon" },
     },
     east = {
       filename = underground and "__the-one-mod-with-underground-bits__/graphics/visualization.png" or "__base__/graphics/entity/pipe-to-ground/visualization.png",
@@ -344,8 +344,8 @@ tomwub.ptg_visualization = function(underground)
       height = 64,
       scale = 0.5,
       shift = underground and util.by_pixel(0, tomwub.downshift) or nil,
-      flags = {"icon"}
-    }
+      flags = { "icon" },
+    },
   }
 end
 
@@ -354,58 +354,66 @@ tomwub.ptg_visualizations = {
     layers = {
       tomwub.ptg_visualization(true).south,
       tomwub.ptg_visualization().north,
-    }
+    },
   },
   east = {
     layers = {
       tomwub.ptg_visualization(true).west,
       tomwub.ptg_visualization().east,
-    }
+    },
   },
   south = {
     layers = {
       tomwub.ptg_visualization(true).north,
       tomwub.ptg_visualization().south,
-    }
+    },
   },
   west = {
     layers = {
       tomwub.ptg_visualization(true).east,
       tomwub.ptg_visualization().west,
-    }
+    },
   },
 }
 
 tomwub.base_visualisation = {
-  north = {layers = {
-    tomwub.ptg_visualization().north --[[@as data.Sprite]]
-  }},
-  east = {layers = {
-    tomwub.ptg_visualization().east --[[@as data.Sprite]]
-  }},
-  south = {layers = {
-    tomwub.ptg_visualization().south --[[@as data.Sprite]]
-  }},
-  west = {layers = {
-    tomwub.ptg_visualization().west --[[@as data.Sprite]]
-  }},
+  north = {
+    layers = {
+      tomwub.ptg_visualization().north, --[[@as data.Sprite]]
+    },
+  },
+  east = {
+    layers = {
+      tomwub.ptg_visualization().east, --[[@as data.Sprite]]
+    },
+  },
+  south = {
+    layers = {
+      tomwub.ptg_visualization().south, --[[@as data.Sprite]]
+    },
+  },
+  west = {
+    layers = {
+      tomwub.ptg_visualization().west, --[[@as data.Sprite]]
+    },
+  },
 }
 
 tomwub.dirmap = {
   [0] = "north",
   "east",
   "south",
-  "west"
+  "west",
 }
 
 ---@diagnostic disable-next-line: unresolved-require
-local recycling = mods.recycling and require("__recycling__.prototypes.recycling") or nil
+local recycling = mods.recycling and require "__recycling__.prototypes.recycling" or nil
 
 tomwub.adjust_recipes = function(id)
   log("adjusting recipes for: " .. id)
-  for _, recipe in pairs{
+  for _, recipe in pairs {
     id,
-    "casting-" .. id
+    "casting-" .. id,
   } do
     -- if recipe exists
     if data.raw.recipe[recipe] then
@@ -423,11 +431,11 @@ tomwub.adjust_recipes = function(id)
   end
 end
 
-data:extend{{
+data:extend { {
   type = "mod-data",
   name = "the-one-mod-with-underground-bits",
-  data = {underground_definitions = {}}
-}}
+  data = { underground_definitions = {} },
+} }
 
 local underground_definitions = data.raw["mod-data"]["the-one-mod-with-underground-bits"].data.underground_definitions
 
@@ -441,7 +449,7 @@ tomwub.adjust_ptg = function(prototype, pipe)
       underground_definitions[prototype.name] = {
         direction = pipe_connection.direction,
         distance = pipe_connection.max_underground_distance,
-        associated_pipe = "tomwub-" .. pipe
+        associated_pipe = "tomwub-" .. pipe,
       }
       -- make the underground a fake underground
       pipe_connection.connection_type = "normal"
@@ -458,7 +466,7 @@ tomwub.adjust_ptg = function(prototype, pipe)
         pipe_connection.connection_category = "tomwub-" .. prototype.npt_compat.override .. "-underground"
       end
       -- save collision mask for later
-      underground_collision_mask = pipe_connection.underground_collision_mask or {layers = {}}
+      underground_collision_mask = pipe_connection.underground_collision_mask or { layers = {} }
       connection_category = pipe_connection.connection_category --[[@as string]]
       layer = settings.startup["npt-tomwub-weaving"].value and pipe_connection.connection_category --[[@as data.CollisionLayerName]] or "tomwub-underground"
     end
@@ -473,8 +481,8 @@ tomwub.adjust_ptg = function(prototype, pipe)
       transport_belt = true,
       item = true,
       car = true,
-      meltable = true
-    }
+      meltable = true,
+    },
   }
 
   prototype.collision_mask.layers[layer] = true
@@ -492,20 +500,20 @@ tomwub.make_tomwub_variant = function(pipe, mask, layer, category)
   if item then
     item.name = "tomwub-" .. pipe.name
     item.place_result = "tomwub-" .. pipe.name
-    item.flags = {"only-in-cursor"}
+    item.flags = { "only-in-cursor" }
   end
 
   local u_pipe = table.deepcopy(pipe)
   u_pipe.name = "tomwub-" .. pipe.name
-  u_pipe.localised_name = {"?", {"entity-name.tomwub-" .. pipe.name}, {"entity-name.tomwub-underground", pipe.localised_name or {"entity-name." .. pipe.name}}}
-  u_pipe.localised_description = pipe.localised_description or {"entity-description." .. pipe.name}
+  u_pipe.localised_name = { "?", { "entity-name.tomwub-" .. pipe.name }, { "entity-name.tomwub-underground", pipe.localised_name or { "entity-name." .. pipe.name } } }
+  u_pipe.localised_description = pipe.localised_description or { "entity-description." .. pipe.name }
   u_pipe.collision_mask = mask or { layers = {} }
-  u_pipe.flags = {"not-upgradable", "player-creation", "placeable-neutral", "not-flammable"}
-  u_pipe.placeable_by = {{item = pipe.name, count = 1}, {item = "tomwub-" .. pipe.name, count = 1}}
+  u_pipe.flags = { "not-upgradable", "player-creation", "placeable-neutral", "not-flammable" }
+  u_pipe.placeable_by = { { item = pipe.name, count = 1 }, { item = "tomwub-" .. pipe.name, count = 1 } }
   u_pipe.resistances = underground_total_resistances
   u_pipe.hide_resistances = true
-  u_pipe.horizontal_window_bounding_box = {{0,0},{0,0}}
-  u_pipe.vertical_window_bounding_box = {{0,0},{0,0}}
+  u_pipe.horizontal_window_bounding_box = { { 0, 0 }, { 0, 0 } }
+  u_pipe.vertical_window_bounding_box = { { 0, 0 }, { 0, 0 } }
   u_pipe.selectable_in_game = false
   u_pipe.selection_priority = 1
   u_pipe.is_military_target = false
@@ -514,7 +522,7 @@ tomwub.make_tomwub_variant = function(pipe, mask, layer, category)
   u_pipe.hidden_in_factoriopedia = true
   u_pipe.factoriopedia_alternative = pipe.name
 
-  data:extend{u_pipe, item}
+  data:extend { u_pipe, item }
 
   -- since we can only check while in the loop
   if settings.startup["npt-tomwub-weaving"].value and table_size(data.raw["collision-layer"]) == 256 then
@@ -530,10 +538,10 @@ tomwub.make_tomwub_variant = function(pipe, mask, layer, category)
   end
 
   if layer and settings.startup["npt-tomwub-weaving"].value then
-    data.extend{{
+    data.extend { {
       type = "collision-layer",
-      name = layer
-    }}
+      name = layer,
+    } }
   end
 
   for _, pipe_connection in pairs(u_pipe.fluid_box.pipe_connections) do
@@ -561,10 +569,10 @@ tomwub.make_tomwub_variant = function(pipe, mask, layer, category)
   u_pipe.radius_visualisation_specification = {
     sprite = {
       filename = "__the-one-mod-with-underground-bits__/graphics/indicators/pipe-straight-vertical-single.png",
-      size = 128
+      size = 128,
     },
     offset = util.by_pixel(0, tomwub.downshift),
-    distance = 0.65
+    distance = 0.65,
   }
   return u_pipe
 end
