@@ -1,19 +1,23 @@
 require "util"
 
-data:extend { {
-  type = "custom-input",
-  name = "tomwub-swap-layer",
-  key_sequence = "G",
-  linked_game_control = "toggle-rail-layer",
-  action = "lua",
-} }
+data:extend {
+  {
+    type = "custom-input",
+    name = "tomwub-swap-layer",
+    key_sequence = "G",
+    linked_game_control = "toggle-rail-layer",
+    action = "lua",
+  },
+}
 
 -- only create a generic collision mask when weaving is not enabled
 if not settings.startup["npt-tomwub-weaving"].value then
-  data:extend { {
-    type = "collision-layer",
-    name = "tomwub-underground",
-  } }
+  data:extend {
+    {
+      type = "collision-layer",
+      name = "tomwub-underground",
+    },
+  }
 end
 
 for bitmask, filename in pairs {
@@ -34,12 +38,14 @@ for bitmask, filename in pairs {
   "pipe-t-down",
   "pipe-cross",
 } do
-  data:extend { {
-    type = "sprite",
-    name = ("tomwub-indicator-%02d"):format(bitmask),
-    filename = ("__the-one-mod-with-underground-bits__/graphics/indicators/%s.png"):format(filename),
-    size = 128,
-    scale = 0.5,
-    shift = util.by_pixel(0, tomwub.downshift),
-  } }
+  data:extend {
+    {
+      type = "sprite",
+      name = ("tomwub-indicator-%02d"):format(bitmask),
+      filename = ("__the-one-mod-with-underground-bits__/graphics/indicators/%s.png"):format(filename),
+      size = 128,
+      scale = 0.5,
+      shift = util.by_pixel(0, tomwub.downshift),
+    },
+  }
 end
